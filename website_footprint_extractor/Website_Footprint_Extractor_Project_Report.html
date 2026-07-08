@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TraceLens - Website Footprint Extractor Project Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f2f2f2;
+      color: #111;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13.5pt;
+      line-height: 1.42;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 12px auto;
+      padding: 22mm 20mm 18mm;
+      background: #fff;
+      box-shadow: 0 1px 8px rgba(0, 0, 0, 0.15);
+      page-break-after: always;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: "Times New Roman", Times, serif;
+      color: #000;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22pt;
+      margin: 0 0 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      font-size: 18pt;
+      text-align: center;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-size: 15pt;
+      margin: 14px 0 8px;
+    }
+
+    p {
+      margin: 0 0 10px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12.5pt;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 7px 8px;
+      vertical-align: top;
+    }
+
+    th {
+      text-align: left;
+      background: #efefef;
+    }
+
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10.5pt;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      border: 1px solid #bbb;
+      background: #f8f8f8;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .right {
+      text-align: right;
+    }
+
+    .spacer {
+      height: 26px;
+    }
+
+    .small {
+      font-size: 11.5pt;
+    }
+
+    .title {
+      font-size: 24pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.25;
+      margin-top: 30px;
+    }
+
+    .subtitle {
+      font-size: 15pt;
+      text-align: center;
+      margin-top: 18px;
+    }
+
+    .placeholder {
+      display: inline-block;
+      min-width: 190px;
+      border-bottom: 1px solid #111;
+      height: 18px;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 10mm;
+      left: 20mm;
+      right: 20mm;
+      font-size: 10.5pt;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #999;
+      padding-top: 4px;
+    }
+
+    .toc td:first-child {
+      width: 70%;
+    }
+
+    .no-border td {
+      border: 0;
+      padding: 6px 0;
+    }
+
+    .signature-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 70px;
+      font-size: 12.5pt;
+    }
+
+    .signature {
+      width: 38%;
+      text-align: center;
+      border-top: 1px solid #111;
+      padding-top: 6px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: auto;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="page">
+  <div class="title">TraceLens</div>
+  <p class="subtitle">Website Footprint Extractor</p>
+  <p class="subtitle">A Project Report</p>
+  <p class="center">Submitted in partial fulfillment of the requirements for the award of</p>
+  <p class="center"><strong>Bachelor of Technology / Bachelor of Computer Applications / Diploma in Computer Engineering</strong></p>
+  <div class="spacer"></div>
+  <p class="center">Submitted by</p>
+  <table class="no-border">
+    <tr><td class="center"><strong>Name:</strong> <span class="placeholder"></span></td></tr>
+    <tr><td class="center"><strong>Roll No:</strong> <span class="placeholder"></span></td></tr>
+    <tr><td class="center"><strong>Department:</strong> Computer Science and Engineering</td></tr>
+  </table>
+  <div class="spacer"></div>
+  <p class="center">Under the guidance of</p>
+  <p class="center"><strong><span class="placeholder"></span></strong></p>
+  <p class="center">Department of Computer Science and Engineering</p>
+  <div class="spacer"></div>
+  <p class="center"><strong>Institution Name</strong></p>
+  <p class="center">Academic Year 2025-2026</p>
+  <div class="footer"><span>Website Footprint Extractor</span><span>Page 1</span></div>
+</section>
+
+<section class="page">
+  <h1>Certificate</h1>
+  <p>This is to certify that the project report entitled <strong>"Website Footprint Extractor"</strong> is a bonafide record of project work carried out by <strong><span class="placeholder"></span></strong>, Roll No. <strong><span class="placeholder"></span></strong>, in partial fulfillment of the requirements of the academic program in Computer Science and Engineering.</p>
+  <p>The project has been completed under my supervision and guidance. The work presented in this report is original to the best of my knowledge and has not been submitted elsewhere for the award of any degree, diploma, or certificate.</p>
+  <p>The project demonstrates the design and implementation of a passive, read-only website metadata analysis tool. It is intended for educational and authorized security assessment purposes only.</p>
+  <div class="signature-row">
+    <div class="signature">Project Guide</div>
+    <div class="signature">Head of Department</div>
+  </div>
+  <div class="signature-row">
+    <div class="signature">Internal Examiner</div>
+    <div class="signature">External Examiner</div>
+  </div>
+  <div class="footer"><span>Certificate</span><span>Page 2</span></div>
+</section>
+
+<section class="page">
+  <h1>Declaration</h1>
+  <p>I hereby declare that the project report entitled <strong>"Website Footprint Extractor"</strong> has been prepared by me under the guidance of my project supervisor. The report is based on my own study, implementation, testing, and analysis of the developed software system.</p>
+  <p>The project has been developed as an educational tool to demonstrate passive information gathering from public web pages and linked files. The tool does not perform exploitation, brute forcing, authentication bypass, vulnerability attack, or destructive testing. It collects information that is already available through normal HTTP requests and uses it to generate readable reports.</p>
+  <p>I further declare that the content of this report has not been copied from any other project report or submitted to any other institution for academic credit. References used during the study have been acknowledged in the bibliography section.</p>
+  <div class="spacer"></div>
+  <p><strong>Date:</strong> <span class="placeholder"></span></p>
+  <p><strong>Place:</strong> <span class="placeholder"></span></p>
+  <div class="signature-row">
+    <div></div>
+    <div class="signature">Student Signature</div>
+  </div>
+  <div class="footer"><span>Declaration</span><span>Page 3</span></div>
+</section>
+
+<section class="page">
+  <h1>Acknowledgement</h1>
+  <p>I express my sincere gratitude to my project guide for providing constant support, valuable suggestions, and technical guidance throughout the development of this project. The guidance received during the stages of requirement analysis, module design, coding, testing, and documentation helped me complete the project in a structured manner.</p>
+  <p>I am thankful to the Head of the Department and all faculty members of the Department of Computer Science and Engineering for providing the necessary academic environment, laboratory facilities, and encouragement required for completing this work.</p>
+  <p>I also thank my classmates, friends, and family members for their motivation and support. Their feedback helped improve the clarity of the project report and the usefulness of the implemented tool.</p>
+  <p>Finally, I acknowledge the open-source communities behind Python, Requests, BeautifulSoup, Pillow, pypdf, python-docx, openpyxl, python-pptx, and the OWASP Web Security Testing Guide, which provided the technical foundation and learning direction for this project.</p>
+  <div class="signature-row">
+    <div></div>
+    <div class="signature">Student Signature</div>
+  </div>
+  <div class="footer"><span>Acknowledgement</span><span>Page 4</span></div>
+</section>
+
+<section class="page">
+  <h1>Abstract</h1>
+  <p>Modern websites often expose more information than intended through HTML source code, HTTP response headers, embedded comments, metadata tags, and downloadable files such as PDFs, images, and Office documents. This information may include software names, CMS versions, author names, internal notes, document creation tools, image EXIF data, and sometimes location-related metadata. Although such data may not be a vulnerability by itself, it can help an attacker understand the technology stack and operational habits of an organization.</p>
+  <p>The <strong>Website Footprint Extractor</strong> is a passive, read-only information gathering tool developed in Python. It scans a target website URL, extracts useful metadata from the HTML response, detects simple CMS and framework fingerprints, identifies suspicious HTML comments, discovers linked downloadable files, and optionally extracts metadata from supported file formats. The final output is presented as a console summary and as structured JSON and Markdown reports.</p>
+  <p>The system is designed for educational use and authorized security assessment. It follows a modular structure, where HTML scanning, file downloading, metadata extraction, and report writing are separated into independent Python modules. This improves readability, maintainability, and future extensibility.</p>
+  <p>This report describes the problem background, project objectives, system requirements, software design, module implementation, testing approach, output analysis, limitations, and future scope of the Website Footprint Extractor project.</p>
+  <div class="footer"><span>Abstract</span><span>Page 5</span></div>
+</section>
+
+<section class="page">
+  <h1>Table of Contents</h1>
+  <table class="toc">
+    <tr><th>Particulars</th><th>Page No.</th></tr>
+    <tr><td>Certificate</td><td>2</td></tr>
+    <tr><td>Declaration</td><td>3</td></tr>
+    <tr><td>Acknowledgement</td><td>4</td></tr>
+    <tr><td>Abstract</td><td>5</td></tr>
+    <tr><td>Chapter 1: Introduction</td><td>8</td></tr>
+    <tr><td>Chapter 2: Literature Review and Background</td><td>11</td></tr>
+    <tr><td>Chapter 3: System Analysis</td><td>14</td></tr>
+    <tr><td>Chapter 4: System Design</td><td>17</td></tr>
+    <tr><td>Chapter 5: Implementation</td><td>21</td></tr>
+    <tr><td>Chapter 6: Testing and Validation</td><td>26</td></tr>
+    <tr><td>Chapter 7: Results and Discussion</td><td>29</td></tr>
+    <tr><td>Chapter 8: Conclusion and Future Scope</td><td>31</td></tr>
+    <tr><td>Bibliography</td><td>33</td></tr>
+    <tr><td>Appendix</td><td>34</td></tr>
+  </table>
+  <div class="footer"><span>Contents</span><span>Page 6</span></div>
+</section>
+
+<section class="page">
+  <h1>List of Tables and Figures</h1>
+  <h3>List of Tables</h3>
+  <table>
+    <tr><th>Table No.</th><th>Title</th><th>Page</th></tr>
+    <tr><td>1.1</td><td>Project Summary</td><td>9</td></tr>
+    <tr><td>3.1</td><td>Functional Requirements</td><td>15</td></tr>
+    <tr><td>3.2</td><td>Non-functional Requirements</td><td>16</td></tr>
+    <tr><td>4.1</td><td>Module Responsibilities</td><td>18</td></tr>
+    <tr><td>5.1</td><td>Supported File Types</td><td>24</td></tr>
+    <tr><td>6.1</td><td>Test Cases</td><td>27</td></tr>
+  </table>
+  <h3>List of Figures</h3>
+  <table>
+    <tr><th>Figure No.</th><th>Title</th><th>Page</th></tr>
+    <tr><td>4.1</td><td>System Architecture</td><td>17</td></tr>
+    <tr><td>4.2</td><td>Data Flow Diagram</td><td>19</td></tr>
+    <tr><td>5.1</td><td>Project Directory Structure</td><td>21</td></tr>
+    <tr><td>7.1</td><td>Sample Report Output</td><td>30</td></tr>
+  </table>
+  <div class="footer"><span>Lists</span><span>Page 7</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 1</h1>
+  <h2>Introduction</h2>
+  <p>The internet has become a primary platform for publishing information, delivering services, and conducting business operations. Every public website exposes information that can be observed by a browser, search engine, tester, or attacker. Some of this information is intentional, such as visible content, stylesheets, and images. However, websites may also reveal technical details through headers, comments, metadata, linked documents, and image files.</p>
+  <p>Website footprinting is the process of collecting publicly available information about a target website. In ethical cybersecurity, footprinting helps defenders understand what information their systems reveal before an attacker does. It is one of the early stages in security assessment and is included in the information gathering category of the OWASP Web Security Testing Guide.</p>
+  <p>The Website Footprint Extractor project focuses on passive footprinting. Passive means the tool only requests public pages and linked files in a normal read-only manner. It does not attempt to log in, exploit vulnerabilities, guess directories, brute-force credentials, or modify server-side data. This makes the project suitable for learning, awareness, and authorized internal review.</p>
+  <p>The tool is implemented as a Python command-line application. It accepts a website URL, scans the returned HTML, extracts metadata, detects common fingerprints, discovers downloadable files, and produces a report that can be reviewed by developers or security learners.</p>
+  <div class="footer"><span>Introduction</span><span>Page 8</span></div>
+</section>
+
+<section class="page">
+  <h2>Project Summary</h2>
+  <table>
+    <tr><th>Project Title</th><td>TraceLens: Website Footprint Extractor</td></tr>
+    <tr><th>Project Type</th><td>Python command-line utility</td></tr>
+    <tr><th>Domain</th><td>Cybersecurity, OSINT, web application security</td></tr>
+    <tr><th>Primary Users</th><td>Students, developers, site owners, authorized security testers</td></tr>
+    <tr><th>Input</th><td>Target website URL with http:// or https://</td></tr>
+    <tr><th>Output</th><td>Console summary, JSON report, Markdown report</td></tr>
+    <tr><th>Core Libraries</th><td>requests, beautifulsoup4, lxml, Pillow, pypdf, python-docx, openpyxl, python-pptx</td></tr>
+    <tr><th>Safety Model</th><td>Passive, read-only, authorized use only</td></tr>
+  </table>
+  <h3>Motivation</h3>
+  <p>Many security issues begin with simple information exposure. A server header may reveal a technology stack. A generator tag may reveal a CMS version. A PDF may contain the author name or producer software. A photo may include camera and GPS metadata. HTML comments may contain internal notes that were never meant for public users. Individually these details may appear harmless, but together they create a footprint that improves attacker awareness.</p>
+  <p>The motivation behind this project is to make such exposure visible in a simple report. The tool helps users see how much information can be gathered without performing any attack.</p>
+  <div class="footer"><span>Project Summary</span><span>Page 9</span></div>
+</section>
+
+<section class="page">
+  <h2>Problem Statement and Objectives</h2>
+  <h3>Problem Statement</h3>
+  <p>Public websites can unintentionally disclose technical and personal metadata through HTML source, response headers, comments, and linked downloadable files. Manual inspection of these sources is time-consuming and inconsistent. There is a need for a simple educational tool that automates passive collection of such information and presents it in a structured report.</p>
+  <h3>Objectives</h3>
+  <ul>
+    <li>To fetch and parse a public website page using normal HTTP requests.</li>
+    <li>To extract HTML metadata such as author, description, generator, and Open Graph fields.</li>
+    <li>To capture relevant HTTP response headers that can reveal server or framework details.</li>
+    <li>To find HTML comments and flag comments containing suspicious words such as password, secret, token, internal, debug, or staging.</li>
+    <li>To detect basic CMS and framework fingerprints from known markers.</li>
+    <li>To identify linked files with supported extensions and optionally extract metadata from them.</li>
+    <li>To generate reports in JSON and Markdown formats for further review.</li>
+    <li>To maintain a passive and ethical design suitable only for authorized testing.</li>
+  </ul>
+  <div class="footer"><span>Objectives</span><span>Page 10</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 2</h1>
+  <h2>Literature Review and Background</h2>
+  <p>Information gathering is a foundational phase in web application security testing. The OWASP Web Security Testing Guide discusses several techniques for identifying application entry points, fingerprinting web servers, recognizing web frameworks, and reviewing publicly available information. These techniques help testers understand the system before deeper testing begins.</p>
+  <p>Footprinting is not limited to visible text on a website. Modern web pages include meta tags, script references, stylesheet links, comments, cookies, response headers, and downloadable files. These artifacts may reveal implementation choices. For example, a WordPress website may expose paths containing <code>wp-content</code> or a generator tag naming the CMS. A React or Next.js application may expose build paths such as <code>_next/static</code>. Server headers may disclose backend software names.</p>
+  <p>Document metadata is also significant. PDF and Office documents may store creator, producer, author, last modified by, creation date, and company fields. Image files may include EXIF metadata such as camera model, software, timestamp, and GPS coordinates. Organizations often publish such files without reviewing hidden metadata.</p>
+  <p>The Website Footprint Extractor brings these ideas together in a compact implementation. It does not replace professional security tools, but it demonstrates the same basic concepts in a form that students can read and understand.</p>
+  <div class="footer"><span>Background</span><span>Page 11</span></div>
+</section>
+
+<section class="page">
+  <h2>Related Concepts</h2>
+  <h3>Passive Reconnaissance</h3>
+  <p>Passive reconnaissance refers to collecting information without actively attacking or probing a system beyond normal public access. In this project, passive reconnaissance means requesting the target URL and links discovered from that page. The tool avoids credential attacks, exploit attempts, automated vulnerability payloads, and server modification.</p>
+  <h3>Metadata Leakage</h3>
+  <p>Metadata is data about data. In web pages, it may describe the page title, author, generator, or social preview fields. In files, it may describe who created the document, which application produced it, when it was last modified, and whether location data exists. Metadata leakage becomes a concern when it reveals private names, internal systems, outdated software, or operational patterns.</p>
+  <h3>Fingerprinting</h3>
+  <p>Fingerprinting is the process of identifying technologies based on observable signs. A tool can infer a CMS or framework by checking for known paths, strings, headers, or tags. The implementation in this project uses a small set of regular expression signatures for educational clarity.</p>
+  <div class="footer"><span>Related Concepts</span><span>Page 12</span></div>
+</section>
+
+<section class="page">
+  <h2>Existing Tools and Project Position</h2>
+  <p>Professional tools such as Wappalyzer, BuiltWith, WhatWeb, ExifTool, and web security scanners provide extensive technology detection and metadata extraction. However, many of these tools are large, complex, or focused on broad professional workflows. For a student project, the main requirement is not maximum detection coverage, but clarity of design and understandable implementation.</p>
+  <p>The Website Footprint Extractor is positioned as a learning-oriented tool. It demonstrates how a small Python program can perform useful passive analysis with common libraries. The modular code allows each part of the workflow to be studied separately: fetching HTML, parsing comments, finding links, downloading files, extracting metadata, and writing reports.</p>
+  <p>The project also encourages ethical thinking. The README and command-line banner clearly state that the tool must only be used on websites owned by the user or websites for which explicit permission has been granted. This is important because even passive scanning can violate terms of service or local laws when performed without authorization.</p>
+  <div class="footer"><span>Existing Systems</span><span>Page 13</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 3</h1>
+  <h2>System Analysis</h2>
+  <p>System analysis defines what the project must do, who will use it, what constraints exist, and what conditions determine success. The Website Footprint Extractor is a command-line tool, so the interaction model is straightforward. The user provides a URL and optional flags. The system performs the scan and produces reports.</p>
+  <h3>Users</h3>
+  <ul>
+    <li><strong>Student:</strong> Learns how website metadata and document metadata can expose information.</li>
+    <li><strong>Developer:</strong> Checks whether a website publishes unnecessary technical information.</li>
+    <li><strong>Site Owner:</strong> Reviews public-facing assets for metadata hygiene.</li>
+    <li><strong>Authorized Security Tester:</strong> Uses the tool as an initial passive information gathering helper.</li>
+  </ul>
+  <h3>Assumptions</h3>
+  <p>The target URL is publicly reachable, the user has permission to scan it, and the Python dependencies are installed. The tool assumes the starting page is HTML and that linked downloadable files are reachable without authentication.</p>
+  <div class="footer"><span>System Analysis</span><span>Page 14</span></div>
+</section>
+
+<section class="page">
+  <h2>Functional Requirements</h2>
+  <table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>FR1</td><td>Accept target URL</td><td>The system shall accept a URL beginning with http:// or https://.</td></tr>
+    <tr><td>FR2</td><td>Fetch web page</td><td>The system shall send an HTTP GET request with a user-agent header.</td></tr>
+    <tr><td>FR3</td><td>Parse HTML</td><td>The system shall parse the HTML response using BeautifulSoup and lxml.</td></tr>
+    <tr><td>FR4</td><td>Extract metadata</td><td>The system shall extract meta tag names/properties and content values.</td></tr>
+    <tr><td>FR5</td><td>Extract headers</td><td>The system shall record selected HTTP headers and cookie names.</td></tr>
+    <tr><td>FR6</td><td>Extract comments</td><td>The system shall identify HTML comments and flag suspicious keywords.</td></tr>
+    <tr><td>FR7</td><td>Fingerprint CMS/framework</td><td>The system shall match known signatures from HTML and generator tags.</td></tr>
+    <tr><td>FR8</td><td>Find linked files</td><td>The system shall find supported file links in anchor, image, link, and script tags.</td></tr>
+    <tr><td>FR9</td><td>Download files</td><td>The system shall download files with a size cap when enabled.</td></tr>
+    <tr><td>FR10</td><td>Generate reports</td><td>The system shall write JSON and Markdown reports.</td></tr>
+  </table>
+  <div class="footer"><span>Requirements</span><span>Page 15</span></div>
+</section>
+
+<section class="page">
+  <h2>Non-functional Requirements</h2>
+  <table>
+    <tr><th>ID</th><th>Requirement</th><th>Description</th></tr>
+    <tr><td>NFR1</td><td>Usability</td><td>The command-line interface should be simple and self-explanatory.</td></tr>
+    <tr><td>NFR2</td><td>Maintainability</td><td>The project should be divided into small modules with clear responsibilities.</td></tr>
+    <tr><td>NFR3</td><td>Safety</td><td>The tool should remain passive and read-only.</td></tr>
+    <tr><td>NFR4</td><td>Performance</td><td>The scanner should limit file downloads and avoid unnecessary processing.</td></tr>
+    <tr><td>NFR5</td><td>Reliability</td><td>Network and parser failures should be handled gracefully.</td></tr>
+    <tr><td>NFR6</td><td>Portability</td><td>The project should run on systems with Python and required packages installed.</td></tr>
+  </table>
+  <h3>Constraints</h3>
+  <p>The current implementation depends on external Python packages. It also optionally uses ExifTool if installed on the host system. The depth and quality of file metadata extraction are therefore affected by dependency availability. The project is not intended for deep web crawling, vulnerability scanning, or high-volume site mapping.</p>
+  <div class="footer"><span>Non-functional Requirements</span><span>Page 16</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 4</h1>
+  <h2>System Design</h2>
+  <h3>Architecture</h3>
+  <p>The system follows a simple modular architecture. The command-line entry point reads user arguments and controls the scan. The HTML scanner module performs web page analysis. The file extractor module downloads discovered files and sends them to the metadata utilities. The report writer module converts collected data into final report formats.</p>
+  <pre>
+User
+  |
+  v
+main.py
+  |
+  +-- html_scanner.py
+  |     +-- fetch page
+  |     +-- extract meta tags
+  |     +-- extract comments
+  |     +-- extract headers
+  |     +-- fingerprint CMS/framework
+  |
+  +-- file_extractor.py
+  |     +-- download supported files
+  |     +-- call metadata_utils.py
+  |
+  +-- report_writer.py
+        +-- write JSON report
+        +-- write Markdown report
+  </pre>
+  <p>This design keeps each responsibility separate. If a new file type must be supported later, it can be added in the metadata utility module without changing the HTML scanner. If a new output format is required, it can be added to the report writer.</p>
+  <div class="footer"><span>Architecture</span><span>Page 17</span></div>
+</section>
+
+<section class="page">
+  <h2>Module Responsibilities</h2>
+  <table>
+    <tr><th>Module</th><th>Responsibility</th></tr>
+    <tr><td>main.py</td><td>Parses command-line arguments, validates the URL, coordinates scanning, prints a summary, and saves reports.</td></tr>
+    <tr><td>html_scanner.py</td><td>Fetches HTML, extracts meta tags, comments, selected headers, CMS/framework fingerprints, linked files, and same-domain links.</td></tr>
+    <tr><td>file_extractor.py</td><td>Defines supported extensions, downloads files safely with a size cap, and calls metadata extraction functions.</td></tr>
+    <tr><td>metadata_utils.py</td><td>Extracts metadata from PDF, image, DOCX, XLSX, and PPTX files using appropriate libraries.</td></tr>
+    <tr><td>report_writer.py</td><td>Builds the report dictionary and writes JSON and Markdown files.</td></tr>
+  </table>
+  <h3>Design Principles</h3>
+  <ul>
+    <li><strong>Separation of concerns:</strong> Every module has a clear role.</li>
+    <li><strong>Graceful failure:</strong> Network and parser failures are reported without crashing the complete scan.</li>
+    <li><strong>Extensibility:</strong> New CMS signatures, file types, and report formats can be added.</li>
+    <li><strong>Ethical limitation:</strong> The tool performs read-only actions.</li>
+  </ul>
+  <div class="footer"><span>Modules</span><span>Page 18</span></div>
+</section>
+
+<section class="page">
+  <h2>Data Flow Diagram</h2>
+  <pre>
+Input URL
+   |
+   v
+Fetch HTML Page
+   |
+   +-- Extract Meta Tags
+   +-- Extract Headers
+   +-- Extract Comments
+   +-- Detect CMS/Framework
+   +-- Find Linked Files
+   |
+   v
+Optional Crawl
+   |
+   v
+Download Candidate Files
+   |
+   v
+Extract File Metadata
+   |
+   v
+Build Report Object
+   |
+   +-- Console Summary
+   +-- JSON Report
+   +-- Markdown Report
+  </pre>
+  <p>The data flow starts with the user-provided URL and ends with report files. The central data object is a report dictionary containing the target URL, generation time, HTML metadata, headers, fingerprints, comments, discovered files, file metadata results, and crawled pages.</p>
+  <div class="footer"><span>Data Flow</span><span>Page 19</span></div>
+</section>
+
+<section class="page">
+  <h2>Input and Output Design</h2>
+  <h3>Input</h3>
+  <p>The primary input is a website URL. The URL must start with <code>http://</code> or <code>https://</code>. Optional command-line flags control crawling, maximum number of files, crawl depth, timeout, output directory, and whether files should be downloaded.</p>
+  <pre>
+python main.py https://example.com
+python main.py https://example.com --crawl --max-files 15
+python main.py https://example.com --output-dir ./output/example_scan
+python main.py https://example.com --no-download
+  </pre>
+  <h3>Output</h3>
+  <p>The tool prints a human-readable summary to the terminal. It also writes a JSON report for structured processing and a Markdown report for easy reading. The output filename is based on the target domain. For example, scanning <code>https://google.com</code> creates <code>google.com_report.json</code> and <code>google.com_report.md</code>.</p>
+  <div class="footer"><span>Input and Output</span><span>Page 20</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 5</h1>
+  <h2>Implementation</h2>
+  <p>The project is implemented in Python and uses a small number of widely used open-source libraries. The implementation is organized in a main script and a modules directory. This section explains the important implementation details of each component.</p>
+  <h3>Directory Structure</h3>
+  <pre>
+website_footprint_extractor/
+  main.py
+  README.md
+  requirements.txt
+  modules/
+    __init__.py
+    html_scanner.py
+    file_extractor.py
+    metadata_utils.py
+    report_writer.py
+  output/
+    google.com_report.json
+    google.com_report.md
+  sample_downloads/
+  </pre>
+  <p>The checked project also contains a sample report generated for Google. This confirms the output format and shows that a scan records target URL, generated timestamp, headers, discovered files, file processing results, and crawled pages.</p>
+  <div class="footer"><span>Implementation</span><span>Page 21</span></div>
+</section>
+
+<section class="page">
+  <h2>Main Program</h2>
+  <p>The main program is responsible for parsing command-line arguments and coordinating the scan. It uses the <code>argparse</code> module to define options such as <code>--crawl</code>, <code>--max-files</code>, <code>--max-depth</code>, <code>--timeout</code>, <code>--output-dir</code>, and <code>--no-download</code>.</p>
+  <p>The <code>scan_site</code> function performs the main workflow. It first calls <code>html_scanner.fetch_page</code>. If parsing succeeds, it collects metadata, headers, comments, fingerprints, and linked files. If crawling is enabled, it follows same-domain links up to the configured depth and collects additional files from those pages.</p>
+  <p>After file processing, the function calls <code>report_writer.build_report</code> and returns the report object. The <code>print_summary</code> function displays selected results in the console. Finally, JSON and Markdown reports are written to the output directory.</p>
+  <h3>URL Validation</h3>
+  <p>The program checks that the target URL starts with <code>http://</code> or <code>https://</code>. This prevents accidental use of unsupported schemes and keeps the interface simple.</p>
+  <div class="footer"><span>Main Program</span><span>Page 22</span></div>
+</section>
+
+<section class="page">
+  <h2>HTML Scanner Module</h2>
+  <p>The HTML scanner module performs passive analysis of a single HTML page. It uses Requests to fetch the page and BeautifulSoup with the lxml parser to process the HTML response.</p>
+  <h3>Metadata Extraction</h3>
+  <p>The <code>extract_meta_tags</code> function scans all <code>meta</code> tags. It uses the value of the <code>name</code> or <code>property</code> attribute as the key and the <code>content</code> attribute as the value. It also gives special attention to generator tags because these often reveal CMS or framework information.</p>
+  <h3>Comment Extraction</h3>
+  <p>The <code>extract_comments</code> function finds HTML comments and checks whether they contain suspicious keywords such as <code>todo</code>, <code>fixme</code>, <code>password</code>, <code>secret</code>, <code>token</code>, <code>internal</code>, <code>debug</code>, <code>backup</code>, and <code>staging</code>. The comment text is capped to reduce excessive output.</p>
+  <h3>Header Extraction</h3>
+  <p>The <code>extract_headers</code> function records selected headers such as <code>Server</code>, <code>X-Powered-By</code>, <code>X-Generator</code>, and similar technology-related headers. It records cookie names but not cookie values, which is a safer reporting choice.</p>
+  <div class="footer"><span>HTML Scanner</span><span>Page 23</span></div>
+</section>
+
+<section class="page">
+  <h2>File Discovery and Metadata Extraction</h2>
+  <p>The file extractor module identifies and processes linked files. Supported extensions are listed in a constant so that the discovery pattern and file processing behavior remain consistent.</p>
+  <table>
+    <tr><th>File Type</th><th>Extensions</th><th>Metadata Method</th></tr>
+    <tr><td>PDF</td><td>.pdf</td><td>pypdf, optional ExifTool pass</td></tr>
+    <tr><td>Images</td><td>.jpg, .jpeg, .png, .tiff, .tif</td><td>ExifTool if installed, otherwise Pillow</td></tr>
+    <tr><td>Word Documents</td><td>.docx</td><td>python-docx core properties</td></tr>
+    <tr><td>Excel Workbooks</td><td>.xlsx</td><td>openpyxl document properties</td></tr>
+    <tr><td>PowerPoint Files</td><td>.pptx</td><td>python-pptx core properties</td></tr>
+  </table>
+  <p>Downloads are limited by a 25 MB per-file safety cap. If the declared content length is too large, the file is skipped. If the stream exceeds the cap while downloading, the download is aborted and the partial file is removed.</p>
+  <p>Metadata extraction is dispatched by file extension. Unsupported extensions return an error message instead of crashing the program.</p>
+  <div class="footer"><span>File Processing</span><span>Page 24</span></div>
+</section>
+
+<section class="page">
+  <h2>Report Generation</h2>
+  <p>The report writer module builds a dictionary with all scan results. It includes the target URL, generation timestamp, HTML metadata, headers, CMS/framework fingerprints, comments, discovered files, file processing results, and crawled pages.</p>
+  <p>The JSON report is suitable for automation or later processing. It preserves the nested data structure and uses indentation for readability. The Markdown report is suitable for human review and can be opened in editors, documentation tools, or converted to other formats.</p>
+  <h3>Report Fields</h3>
+  <ul>
+    <li><code>target_url</code>: The scanned website URL.</li>
+    <li><code>generated_at</code>: UTC timestamp of report creation.</li>
+    <li><code>html_metadata</code>: Extracted meta tag data.</li>
+    <li><code>headers</code>: Selected HTTP response headers and cookie names.</li>
+    <li><code>cms_fingerprint</code>: Matched CMS or framework names.</li>
+    <li><code>comments</code>: HTML comments with flags and reasons.</li>
+    <li><code>discovered_files</code>: Absolute URLs of candidate files.</li>
+    <li><code>file_results</code>: Metadata extraction result for each processed file.</li>
+    <li><code>crawled_pages</code>: Additional pages visited when crawling is enabled.</li>
+  </ul>
+  <div class="footer"><span>Reports</span><span>Page 25</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 6</h1>
+  <h2>Testing and Validation</h2>
+  <p>Testing verifies that the system behaves according to the defined requirements. Since the tool interacts with external websites, testing should include both controlled local pages and public websites that the user has permission to scan. A controlled test page is especially useful because it can contain known meta tags, comments, headers, and linked files.</p>
+  <p>The current project directory contains a sample output report for <code>https://google.com</code>. The report shows that the tool captured the server header, cookie names, a discovered PNG file, and report timestamps. This output confirms that the basic scan and report writing flow is functioning in the saved sample.</p>
+  <p>In this analysis environment, Python was not available on PATH, so the CLI could not be executed directly. The testing section below therefore describes recommended test cases based on source inspection and the sample report artifacts.</p>
+  <div class="footer"><span>Testing</span><span>Page 26</span></div>
+</section>
+
+<section class="page">
+  <h2>Test Cases</h2>
+  <table>
+    <tr><th>ID</th><th>Test Case</th><th>Expected Result</th></tr>
+    <tr><td>TC1</td><td>Run tool without URL</td><td>CLI should display usage error.</td></tr>
+    <tr><td>TC2</td><td>Run with URL missing scheme</td><td>Program should reject URL and display a message.</td></tr>
+    <tr><td>TC3</td><td>Scan valid HTML page</td><td>Page should be fetched and parsed successfully.</td></tr>
+    <tr><td>TC4</td><td>Page contains meta author and generator</td><td>Metadata should appear in the report.</td></tr>
+    <tr><td>TC5</td><td>Page contains suspicious HTML comment</td><td>Comment should be flagged with matched keyword.</td></tr>
+    <tr><td>TC6</td><td>Page contains WordPress markers</td><td>WordPress should appear in CMS/framework fingerprint.</td></tr>
+    <tr><td>TC7</td><td>Page links to PDF and image</td><td>File URLs should appear in discovered files.</td></tr>
+    <tr><td>TC8</td><td>Run with --no-download</td><td>Files should be listed but metadata should remain empty.</td></tr>
+    <tr><td>TC9</td><td>Run with --max-files 1</td><td>Only one discovered file should be processed.</td></tr>
+    <tr><td>TC10</td><td>Run with --crawl</td><td>Same-domain pages should be crawled within configured depth.</td></tr>
+  </table>
+  <div class="footer"><span>Test Cases</span><span>Page 27</span></div>
+</section>
+
+<section class="page">
+  <h2>Validation of Sample Output</h2>
+  <p>The checked-in sample report for Google contains the following high-level results:</p>
+  <ul>
+    <li>Target URL: <code>https://google.com</code></li>
+    <li>Generated timestamp: <code>2026-07-07T17:38:42.329362+00:00</code></li>
+    <li>Captured header: <code>Server: gws</code></li>
+    <li>Captured cookie names: <code>__Secure-STRP</code>, <code>AEC</code>, and <code>NID</code></li>
+    <li>Discovered file: Google logo PNG</li>
+    <li>No CMS/framework fingerprint detected</li>
+    <li>No HTML comments detected</li>
+  </ul>
+  <p>This result is reasonable for a highly optimized public website. It shows that the scanner can extract headers, cookies, and linked file URLs. It also demonstrates that the tool does not invent findings when no known signatures are matched.</p>
+  <p>Because the sample file result contains no downloaded metadata, a separate controlled test using a local PDF or image with known metadata should be used to validate file metadata extraction fully.</p>
+  <div class="footer"><span>Validation</span><span>Page 28</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 7</h1>
+  <h2>Results and Discussion</h2>
+  <p>The project successfully implements the core workflow of a passive website footprinting tool. The program is able to accept a URL, retrieve the page, parse HTML, collect metadata, inspect selected headers, flag potentially sensitive comments, discover linked files, and generate report files.</p>
+  <p>The generated reports are useful because they separate raw data from presentation. JSON output can be consumed by programs, while Markdown output can be reviewed by humans. This makes the project practical for both educational demonstrations and small authorized assessments.</p>
+  <p>The modular source code is one of the strengths of the project. Each module has a clearly defined role, making the project easier to understand and extend. For example, additional CMS signatures can be added to the <code>CMS_SIGNATURES</code> dictionary. Additional file types can be added by defining a new metadata extractor and registering it in the extractor map.</p>
+  <p>The project also demonstrates important defensive lessons. Many information leaks are not caused by complex vulnerabilities but by routine publishing practices. Removing unnecessary comments, reviewing document metadata, stripping GPS data from images, and avoiding overly detailed server headers can reduce the public footprint of a website.</p>
+  <div class="footer"><span>Results</span><span>Page 29</span></div>
+</section>
+
+<section class="page">
+  <h2>Sample Report Output</h2>
+  <p>The console report is designed to be readable and compact. A typical output includes sections for HTML metadata, HTTP headers, CMS/framework fingerprint, HTML comments, discovered files, and file metadata.</p>
+  <pre>
+Website Footprint Report: https://google.com
+
+[HTML Metadata]
+  None found.
+
+[HTTP Headers of Interest]
+  Server         : gws
+  cookie_names   : ['__Secure-STRP', 'AEC', 'NID']
+
+[CMS/Framework Fingerprint]
+  No known signatures matched.
+
+[HTML Comments Found: 0]
+
+[Discovered Files: 1]
+  - https://google.com/images/branding/googlelogo/1x/googlelogo_white_background_color_272x92dp.png
+  </pre>
+  <p>This sample shows that the tool provides a quick summary without requiring the user to open the full JSON or Markdown report immediately.</p>
+  <div class="footer"><span>Sample Output</span><span>Page 30</span></div>
+</section>
+
+<section class="page">
+  <h1>Chapter 8</h1>
+  <h2>Conclusion and Future Scope</h2>
+  <h3>Conclusion</h3>
+  <p>The Website Footprint Extractor project achieves its main objective of building a passive, read-only metadata analysis tool for websites. It demonstrates how public web pages and linked files can reveal useful information about technologies, authorship, document history, and operational practices.</p>
+  <p>The project is valuable as an educational tool because it connects cybersecurity concepts with readable Python code. It shows the role of information gathering in security testing and encourages better metadata hygiene. The generated JSON and Markdown reports make the findings accessible and reusable.</p>
+  <p>The implementation is intentionally lightweight. It does not attempt to replace professional scanners, but it provides a strong base for learning and further development.</p>
+  <h3>Key Learnings</h3>
+  <ul>
+    <li>Web pages can expose technical metadata through normal HTML and headers.</li>
+    <li>HTML comments may unintentionally reveal internal development notes.</li>
+    <li>Linked documents and images can contain hidden metadata.</li>
+    <li>Simple modular design improves maintainability.</li>
+    <li>Ethical use and authorization are essential in cybersecurity projects.</li>
+  </ul>
+  <div class="footer"><span>Conclusion</span><span>Page 31</span></div>
+</section>
+
+<section class="page">
+  <h2>Limitations and Future Scope</h2>
+  <h3>Limitations</h3>
+  <ul>
+    <li>The CMS/framework fingerprint database is small and suitable mainly for demonstration.</li>
+    <li>The crawler is shallow and not intended for full-site crawling.</li>
+    <li>File metadata extraction depends on optional libraries and ExifTool availability.</li>
+    <li>There is no automated test suite in the current project.</li>
+  </ul>
+  <h3>Future Scope</h3>
+  <ul>
+    <li>Add unit tests for all modules.</li>
+    <li>Expand CMS and framework fingerprint signatures.</li>
+    <li>Add CSV and HTML report formats.</li>
+    <li>Add configuration files for custom keywords and file types.</li>
+    <li>Add progress indicators during crawling and file processing.</li>
+    <li>Create a graphical interface for non-technical users.</li>
+  </ul>
+  <div class="footer"><span>Future Scope</span><span>Page 32</span></div>
+</section>
+
+<section class="page">
+  <h1>Bibliography</h1>
+  <ol>
+    <li>OWASP Foundation, <em>Web Security Testing Guide - Information Gathering</em>.</li>
+    <li>Python Software Foundation, <em>Python Documentation</em>.</li>
+    <li>Requests Developers, <em>Requests: HTTP for Humans Documentation</em>.</li>
+    <li>Beautiful Soup Documentation, <em>Beautiful Soup 4</em>.</li>
+    <li>pypdf Documentation, <em>PDF Metadata and Reader APIs</em>.</li>
+    <li>Pillow Documentation, <em>Image Processing and EXIF Metadata</em>.</li>
+    <li>python-docx Documentation, <em>Working with Word Documents</em>.</li>
+    <li>openpyxl Documentation, <em>Working with Excel Files</em>.</li>
+    <li>python-pptx Documentation, <em>Working with PowerPoint Presentations</em>.</li>
+    <li>ExifTool by Phil Harvey, <em>Metadata Extraction Tool Documentation</em>.</li>
+  </ol>
+  <h3>Reference to Project Files</h3>
+  <ul>
+    <li><code>main.py</code> - command-line entry point and workflow controller.</li>
+    <li><code>modules/html_scanner.py</code> - HTML, header, comment, and fingerprint analysis.</li>
+    <li><code>modules/file_extractor.py</code> - file discovery download handling.</li>
+    <li><code>modules/metadata_utils.py</code> - metadata extraction for supported file types.</li>
+    <li><code>modules/report_writer.py</code> - JSON and Markdown report generation.</li>
+  </ul>
+  <div class="footer"><span>Bibliography</span><span>Page 33</span></div>
+</section>
+
+<section class="page">
+  <h1>Appendix</h1>
+  <h2>Installation and Usage</h2>
+  <h3>Installation</h3>
+  <pre>
+cd website_footprint_extractor
+pip install -r requirements.txt
+  </pre>
+  <h3>Basic Usage</h3>
+  <pre>
+python main.py https://example.com
+  </pre>
+  <h3>Scan with Crawl</h3>
+  <pre>
+python main.py https://example.com --crawl --max-files 15
+  </pre>
+  <h3>Save to Custom Output Directory</h3>
+  <pre>
+python main.py https://example.com --output-dir ./output/example_scan
+  </pre>
+  <h3>Authorized Use Notice</h3>
+  <p>This project must be used only on websites owned by the user or websites for which explicit permission has been granted. Unauthorized scanning may violate laws, regulations, or terms of service. The tool is designed for education and defensive review.</p>
+  <div class="footer"><span>Appendix</span><span>Page 34</span></div>
+</section>
+
+</body>
+</html>

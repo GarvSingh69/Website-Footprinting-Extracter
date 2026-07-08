@@ -1,0 +1,26 @@
+{
+  "target_url": "https://google.com",
+  "generated_at": "2026-07-07T17:38:42.329362+00:00",
+  "html_metadata": {},
+  "headers": {
+    "Server": "gws",
+    "cookie_names": [
+      "__Secure-STRP",
+      "AEC",
+      "NID"
+    ]
+  },
+  "cms_fingerprint": [],
+  "comments": [],
+  "discovered_files": [
+    "https://google.com/images/branding/googlelogo/1x/googlelogo_white_background_color_272x92dp.png"
+  ],
+  "file_results": [
+    {
+      "url": "https://google.com/images/branding/googlelogo/1x/googlelogo_white_background_color_272x92dp.png",
+      "local_path": null,
+      "metadata": null
+    }
+  ],
+  "crawled_pages": []
+}
